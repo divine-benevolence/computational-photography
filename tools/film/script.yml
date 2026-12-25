@@ -5,6 +5,7 @@ look: { bg: "#141416", ink: "#F3F3F0", dim: "#A9A9AF", acc: "#F4B63F", good: "#6
 scenes:
   - h: A dark room
     shot: still
+    play: swing
     say: ["It's late, and this room is almost dark.", "One lamp, and a little light from the window.", "I want a photo of this table, and I'm holding the phone in my hand.", "Let's follow that one picture, from the button to the finished file, with real numbers all the way."]
     show: [{ at: 3, title: "One photo at night", s: "Every number was measured on this scene" }]
   - h: Thirty-seven electrons
@@ -29,6 +30,7 @@ scenes:
     show: [{ at: 0, bars: [["One frame", 14.7, bad], ["One long exposure", 17.6, dim]], max: 26, unit: " dB" }, { at: 1, bars: [["One frame", 14.7, bad], ["One long exposure", 17.6, dim], ["Sixteen, merged", 22.7, acc]], max: 26, unit: " dB" }, { at: 4, bars: [["One frame", 14.7, bad], ["One long exposure", 17.6, dim], ["Sixteen, merged", 22.7, acc], ["Colors smoothed", 24.8, good]], max: 26, unit: " dB" }]
   - h: The part I skipped
     shot: mosaic
+    play: swing
     say: ["There's one thing I skipped.", "Under every one of these tiny lenses sits a color filter. A pixel sees red, or green, or blue, and never all three.", "So two thirds of all the color values in your photos were never measured. They were worked out from the neighbors."]
     show: [{ at: 2, big: "2 / 3", s: "of all color values are computed" }]
   - h: Before and after
@@ -36,5 +38,6 @@ scenes:
     show: [{ at: 0, pair: [night-single, night-clean], cap: ["One frame", "Sixteen frames"] }, { at: 2, big: "10 × less error", s: "from 14.7 to 24.8 dB" }]
   - h: What comes next
     shot: lens
+    play: swing
     say: ["The same idea gives you the window and the room in one picture, and zoom that is real detail and not a guess.", "And there's a point where a camera stops measuring and starts to imagine.", "Where that point is, you can find out in the guide, and try it yourself.", "Thanks for watching."]
     show: [{ at: 2, title: "Computational Photography", s: "divine-benevolence.github.io/computational-photography" }]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the film of this guide from script.yml: voice, timing, pictures, captions.
 
-    python3 shots.py NAME .cache/shots/NAME            the Blender shots, one after the other (bpy; about 5 minutes each)
+    python3 shots.py NAME .cache/shots/NAME            the Blender shots, one after the other (bpy; about 5 minutes each; FILM_FINE=1 for fast ones)
     python3 make.py [--stills DIR]      everything else, about five minutes
 
 1. Speaks every scene with Pocket TTS (Kyutai, CC BY 4.0, runs on a processor), checks each clip with a speech recognizer
@@ -75,7 +75,9 @@ def cues(a, say, f):
 def frames(shot):
     src, dst = C / "shots" / shot, C / "f24" / shot; n = len(list(src.glob("*.jpg")))
     if not n: sys.exit(f"no frames of the shot {shot}: run shots.py first")
-    if len(list(dst.glob("*.jpg"))) < (n - 2) * 2.4 * .9: dst.mkdir(parents=True, exist_ok=True); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "10", "-i", str(src / "%04d.jpg"), "-vf", "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,scale=1280:720:flags=lanczos,unsharp=5:5:0.4", "-q:v", "2", str(dst / "%05d.jpg")], check=True)
+    if n > 60:                                                              # a fine shot: no interpolation needed
+        if len(list(dst.glob("*.jpg"))) != n: dst.mkdir(parents=True, exist_ok=True); [f.unlink() for f in dst.glob("*.jpg")]; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src / "%04d.jpg"), "-vf", "scale=1280:720:flags=lanczos,unsharp=5:5:0.4", "-q:v", "2", str(dst / "%05d.jpg")], check=True)
+    elif len(list(dst.glob("*.jpg"))) < (n - 2) * 2.4 * .9: dst.mkdir(parents=True, exist_ok=True); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "10", "-i", str(src / "%04d.jpg"), "-vf", "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,scale=1280:720:flags=lanczos,unsharp=5:5:0.4", "-q:v", "2", str(dst / "%05d.jpg")], check=True)
     return dst, len(list(dst.glob("*.jpg")))
 def ts(t): return f"{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{t % 60:06.3f}"
 def split(a, b, text, width=80):
