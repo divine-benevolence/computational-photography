@@ -1,0 +1,56 @@
+{
+ "title": "One photo at night",
+ "seconds": 188,
+ "scenes": [
+  {
+   "start": 0.0,
+   "h": "A dark room",
+   "text": "It's late, and this room is almost dark. One lamp, and a little light from the window. I want a photo of this table, and I'm holding the phone in my hand. Let's follow that one picture, from the button to the finished file, with real numbers all the way."
+  },
+  {
+   "start": 17.6,
+   "h": "Thirty-seven electrons",
+   "text": "Light arrives one photon at a time. In a single short frame, a white pixel catches about thirty-seven electrons. A grey one gets about seven. And because photons come at random, seven is sometimes four, and sometimes ten. The electronics add an error of two or three on top of that."
+  },
+  {
+   "start": 39.03,
+   "h": "One frame",
+   "text": "So here's that single frame. Because this room is rendered, I know exactly what the picture should look like, and I can give it a score. Fourteen point seven decibels. That is bad. For a picture you'd be happy to share, think thirty or more."
+  },
+  {
+   "start": 56.52,
+   "h": "Just wait longer?",
+   "text": "The obvious answer is to leave the shutter open for longer. Then there's plenty of light. But my hand is shaking the whole time. Less noise, and everything is smeared. Seventeen point six. Not much of a win."
+  },
+  {
+   "start": 73.52,
+   "h": "Sixteen bad pictures",
+   "text": "So the phone does something else. It takes sixteen short frames. Each one is as bad as the first. Then it works out how far each of them has moved, slides them back into place, and stacks them up."
+  },
+  {
+   "start": 88.09,
+   "h": "Finding the shift",
+   "text": "Finding the shift sounds hopeless in this much noise, but it isn't. You compare the frequencies of two frames, throw away how strong they are, and keep only the phase. Transform that back, and one bright spot tells you how far the hand has moved. In my test the true shift was five point three pixels. It found five point four."
+  },
+  {
+   "start": 111.08,
+   "h": "The score jumps",
+   "text": "Average sixteen frames, and the noise drops to a quarter. The score jumps to twenty-two point seven. What's left is mostly colored speckle. Your eyes don't see fine detail in color, so the phone smooths the colors hard, and the brightness only a little. Twenty-four point eight."
+  },
+  {
+   "start": 131.47,
+   "h": "The part I skipped",
+   "text": "There's one thing I skipped. Under every one of these tiny lenses sits a color filter. A pixel sees red, or green, or blue, and never all three. So two thirds of all the color values in your photos were never measured. They were worked out from the neighbors."
+  },
+  {
+   "start": 148.92,
+   "h": "Before and after",
+   "text": "Now look at them side by side. Same lens, same light, same shaky hand. Ten decibels. That's a tenth of the error. No tripod, and no network that imagines anything. Every bit of this detail was really there."
+  },
+  {
+   "start": 166.23,
+   "h": "What comes next",
+   "text": "The same idea gives you the window and the room in one picture, and zoom that is real detail and not a guess. And there's a point where a camera stops measuring and starts to imagine. Where that point is, you can find out in the guide, and try it yourself. Thanks for watching."
+  }
+ ]
+}

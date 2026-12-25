@@ -84,3 +84,6 @@ opencv: {"title": "OpenCV", "url": "https://github.com/opencv/opencv", "kind": "
 pillow: {"title": "Pillow", "url": "https://github.com/python-pillow/Pillow", "kind": "Tools and data", "note": "JPEG, WebP and AVIF."}
 pytorch: {"title": "PyTorch", "url": "https://github.com/pytorch/pytorch", "kind": "Tools and data"}
 digits: {"title": "Optical recognition of handwritten digits, as shipped with scikit-learn", "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html", "kind": "Tools and data"}
+pocket-tts: {"title": "Pocket TTS, the voice of the film", "url": "https://github.com/kyutai-labs/pocket-tts", "by": "Kyutai", "year": 2026, "kind": "The film", "note": "Speech model, weights under CC BY 4.0."}
+tts-voices: {"title": "Voices for the speech model: Bill Boerst", "url": "https://huggingface.co/kyutai/tts-voices", "by": "Kyutai", "kind": "The film", "note": "The recording of the reader is in the public domain."}
+ffmpeg: {"title": "FFmpeg", "url": "https://ffmpeg.org/", "kind": "The film"}

@@ -1,0 +1,40 @@
+title: One photo at night
+voice: bill_boerst
+pace: 0.94
+look: { bg: "#141416", ink: "#F3F3F0", dim: "#A9A9AF", acc: "#F4B63F", good: "#6FC7A0", bad: "#F0776B", panel: "#232327", head: "Hanken Grotesk", mono: "Azeret Mono" }
+scenes:
+  - h: A dark room
+    shot: still
+    say: ["It's late, and this room is almost dark.", "One lamp, and a little light from the window.", "I want a photo of this table, and I'm holding the phone in my hand.", "Let's follow that one picture, from the button to the finished file, with real numbers all the way."]
+    show: [{ at: 3, title: "One photo at night", s: "Every number was measured on this scene" }]
+  - h: Thirty-seven electrons
+    shot: rain
+    say: ["Light arrives one photon at a time.", "In a single short frame, a white pixel catches about thirty-seven electrons.", "A grey one gets about seven.", "And because photons come at random, seven is sometimes four, and sometimes ten.", "The electronics add an error of two or three on top of that."]
+    show: [{ at: 1, big: "37", s: "electrons in a white pixel" }, { at: 2, big: "7", s: "in a grey one" }, { at: 4, big: "± 2.4", s: "added by reading them out" }]
+  - h: One frame
+    say: ["So here's that single frame.", "Because this room is rendered, I know exactly what the picture should look like, and I can give it a score.", "Fourteen point seven decibels.", "That is bad. For a picture you'd be happy to share, think thirty or more."]
+    show: [{ at: 0, img: night-single, cap: "One frame, 1/128 of the usual light" }, { at: 2, big: "14.7 dB", s: "against the truth" }]
+  - h: Just wait longer?
+    say: ["The obvious answer is to leave the shutter open for longer.", "Then there's plenty of light. But my hand is shaking the whole time.", "Less noise, and everything is smeared.", "Seventeen point six. Not much of a win."]
+    show: [{ at: 0, img: night-long, cap: "One long exposure, held by hand" }, { at: 3, big: "17.6 dB", s: "plenty of light, no detail" }]
+  - h: Sixteen bad pictures
+    shot: prints
+    say: ["So the phone does something else.", "It takes sixteen short frames. Each one is as bad as the first.", "Then it works out how far each of them has moved, slides them back into place, and stacks them up."]
+    show: [{ at: 1, big: "16", s: "short frames" }]
+  - h: Finding the shift
+    say: ["Finding the shift sounds hopeless in this much noise, but it isn't.", "You compare the frequencies of two frames, throw away how strong they are, and keep only the phase.", "Transform that back, and one bright spot tells you how far the hand has moved.", "In my test the true shift was five point three pixels. It found five point four."]
+    show: [{ at: 0, code: "F = fft2(frame) * conj(fft2(first))\nF = F / abs(F)          # keep only the phase\npeak = ifft2(F).real\ndy, dx = argmax(peak)", hl: [1] }, { at: 3, out: "true shift 5.3, -7.8\nfound      5.4, -7.6" }]
+  - h: The score jumps
+    say: ["Average sixteen frames, and the noise drops to a quarter.", "The score jumps to twenty-two point seven.", "What's left is mostly colored speckle.", "Your eyes don't see fine detail in color, so the phone smooths the colors hard, and the brightness only a little.", "Twenty-four point eight."]
+    show: [{ at: 0, bars: [["One frame", 14.7, bad], ["One long exposure", 17.6, dim]], max: 26, unit: " dB" }, { at: 1, bars: [["One frame", 14.7, bad], ["One long exposure", 17.6, dim], ["Sixteen, merged", 22.7, acc]], max: 26, unit: " dB" }, { at: 4, bars: [["One frame", 14.7, bad], ["One long exposure", 17.6, dim], ["Sixteen, merged", 22.7, acc], ["Colors smoothed", 24.8, good]], max: 26, unit: " dB" }]
+  - h: The part I skipped
+    shot: mosaic
+    say: ["There's one thing I skipped.", "Under every one of these tiny lenses sits a color filter. A pixel sees red, or green, or blue, and never all three.", "So two thirds of all the color values in your photos were never measured. They were worked out from the neighbors."]
+    show: [{ at: 2, big: "2 / 3", s: "of all color values are computed" }]
+  - h: Before and after
+    say: ["Now look at them side by side.", "Same lens, same light, same shaky hand.", "Ten decibels. That's a tenth of the error.", "No tripod, and no network that imagines anything. Every bit of this detail was really there."]
+    show: [{ at: 0, pair: [night-single, night-clean], cap: ["One frame", "Sixteen frames"] }, { at: 2, big: "10 × less error", s: "from 14.7 to 24.8 dB" }]
+  - h: What comes next
+    shot: lens
+    say: ["The same idea gives you the window and the room in one picture, and zoom that is real detail and not a guess.", "And there's a point where a camera stops measuring and starts to imagine.", "Where that point is, you can find out in the guide, and try it yourself.", "Thanks for watching."]
+    show: [{ at: 2, title: "Computational Photography", s: "divine-benevolence.github.io/computational-photography" }]
