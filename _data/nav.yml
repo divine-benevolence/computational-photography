@@ -1,0 +1,45 @@
+- part: Start here
+  line: 0
+  pages:
+    - { title: Home, url: / }
+    - { title: The Big Picture, url: /big_picture }
+    - { title: "The Film", url: /video }
+    - { title: "The Periodic Table", url: /table }
+- part: Light into numbers
+  line: 1
+  pages:
+    - { n: 1, title: What a camera measures, url: /01_light, tease: "Photons, counted. The noise comes free with the light." }
+    - { n: 2, title: The sensor, url: /02_sensor, tease: "Wells, read noise, ISO, and why small pixels are not so bad." }
+    - { n: 3, title: Colour from a mosaic, url: /03_demosaic, tease: "Two thirds of all colour values in a photo are invented." }
+    - { n: 4, title: The pipeline, url: /04_pipeline, tease: "From raw numbers to a picture in eight steps." }
+    - { n: 5, title: White balance and colour, url: /05_color, tease: "Your eye corrects the light. The camera has to guess it." }
+    - { n: 6, title: Tone, url: /06_tone, tease: "Fourteen stops of light on a screen that shows eight." }
+- part: Many frames, one photo
+  line: 2
+  pages:
+    - { n: 7, title: Align and merge, url: /07_burst, tease: "Eight noisy frames are worth a lens twice as wide, and more." }
+    - { n: 8, title: High dynamic range, url: /08_hdr, tease: "The window and the room, both." }
+    - { n: 9, title: Night, url: /09_night, tease: "Long exposures without a tripod." }
+    - { n: 10, title: Zoom and super-resolution, url: /10_superres, tease: "A trembling hand carries information." }
+    - { n: 11, title: Depth and portrait blur, url: /11_depth, tease: "A large lens, imitated with arithmetic." }
+    - { n: 12, title: Panoramas, url: /12_panorama, tease: "Find the same corner twice, then bend the plane." }
+- part: Repair and learn
+  line: 3
+  pages:
+    - { n: 13, title: Denoising, url: /13_denoise, tease: "Average what belongs together. The question is what does." }
+    - { n: 14, title: Sharpening and deblurring, url: /14_deblur, tease: "Undoing a blur, and why it amplifies everything else." }
+    - { n: 15, title: Networks in the camera, url: /15_learned, tease: "What they do better, on 33 milliseconds and two watts." }
+    - { n: 16, title: When the camera imagines, url: /16_generative, tease: "Between restoring and inventing runs a line. Where?" }
+- part: Judge and deliver
+  line: 4
+  pages:
+    - { n: 17, title: Measuring quality, url: /17_quality, tease: "Numbers that agree with eyes, and numbers that do not." }
+    - { n: 18, title: Files and proof, url: /18_files, tease: "JPEG to gain maps, and a signature for what is real." }
+- part: Reference
+  line: 5
+  pages:
+    - { n: A, title: Numbers worth knowing, url: /a_numbers, tease: "Stops, f-numbers, pixel sizes, electrons, milliseconds." }
+    - { n: B, title: The whole camera in one file, url: /b_camera, tease: "Seventy lines that turn light into a photograph." }
+    - { title: All labs, url: /labs }
+    - { title: Glossary, url: /glossary }
+    - { title: Sources & Further Reading, url: /sources }

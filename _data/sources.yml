@@ -1,0 +1,86 @@
+levoy: {"title": "Lectures on Digital Photography", "url": "https://sites.google.com/site/marclevoylectures/", "by": "Marc Levoy", "year": 2016, "kind": "Books and courses"}
+szeliski: {"title": "Computer Vision: Algorithms and Applications, 2nd edition", "url": "https://szeliski.org/Book/", "by": "Richard Szeliski", "year": 2022, "kind": "Books and courses", "note": "Chapters 3, 8 and 10 cover most of this guide."}
+wiener-szeliski: {"title": "The Wiener filter, in section 3.4 of the same book", "url": "https://szeliski.org/Book/", "by": "Richard Szeliski", "year": 2022, "kind": "Books and courses"}
+delbracio-tour: {"title": "Mobile Computational Photography: A Tour", "url": "https://arxiv.org/abs/2102.09000", "by": "Delbracio, Kelly, Brown, Milanfar", "year": 2021, "kind": "Books and courses", "note": "The best single overview."}
+hasinoff-hdrplus: {"title": "Burst photography for high dynamic range and low-light imaging on mobile cameras", "url": "https://doi.org/10.1145/2980179.2980254", "by": "Hasinoff and others", "year": 2016, "kind": "Papers: many frames"}
+hdrplus-data: {"title": "HDR+ burst photography dataset", "url": "https://hdrplusdata.org/", "by": "Google", "year": 2018, "kind": "Papers: many frames"}
+liba-night: {"title": "Handheld Mobile Photography in Very Low Light", "url": "https://arxiv.org/abs/1910.11336", "by": "Liba and others", "year": 2019, "kind": "Papers: many frames"}
+wronski-sr: {"title": "Handheld Multi-Frame Super-Resolution", "url": "https://arxiv.org/abs/1905.03277", "by": "Wronski and others", "year": 2019, "kind": "Papers: many frames"}
+debevec: {"title": "Recovering high dynamic range radiance maps from photographs", "url": "https://doi.org/10.1145/258734.258884", "by": "Debevec, Malik", "year": 1997, "kind": "Papers: many frames"}
+mertens: {"title": "Exposure Fusion", "url": "https://doi.org/10.1109/PG.2007.17", "by": "Mertens, Kautz, Van Reeth", "year": 2007, "kind": "Papers: many frames"}
+lucas-kanade: {"title": "An iterative image registration technique", "url": "https://www.ijcai.org/Proceedings/81-2/Papers/017.pdf", "by": "Lucas, Kanade", "year": 1981, "kind": "Papers: many frames"}
+karaimer: {"title": "A software platform for manipulating the camera imaging pipeline", "url": "https://doi.org/10.1007/978-3-319-46448-0_26", "by": "Karaimer, Brown", "year": 2016, "kind": "Papers: colour and tone"}
+malvar: {"title": "High-quality linear interpolation for demosaicing of Bayer-patterned color images", "url": "https://doi.org/10.1109/ICASSP.2004.1326587", "by": "Malvar, He, Cutler", "year": 2004, "kind": "Papers: colour and tone"}
+bayer: {"title": "US patent 3,971,065: Color imaging array", "url": "https://patents.google.com/patent/US3971065A", "by": "Bryce Bayer, Kodak", "year": 1976, "kind": "Papers: colour and tone"}
+buchsbaum: {"title": "A spatial processor model for object colour perception", "url": "https://doi.org/10.1016/0016-0032(80)90058-7", "by": "Buchsbaum", "year": 1980, "kind": "Papers: colour and tone", "note": "The grey-world assumption."}
+ffcc: {"title": "Fast Fourier Color Constancy", "url": "https://arxiv.org/abs/1611.07596", "by": "Barron, Tsai", "year": 2017, "kind": "Papers: colour and tone"}
+reinhard: {"title": "Photographic tone reproduction for digital images", "url": "https://doi.org/10.1145/566654.566575", "by": "Reinhard and others", "year": 2002, "kind": "Papers: colour and tone"}
+guided: {"title": "Guided Image Filtering", "url": "https://doi.org/10.1109/TPAMI.2012.213", "by": "He, Sun, Tang", "year": 2013, "kind": "Papers: colour and tone"}
+hdrnet: {"title": "Deep Bilateral Learning for Real-Time Image Enhancement", "url": "https://arxiv.org/abs/1707.02880", "by": "Gharbi and others", "year": 2017, "kind": "Papers: colour and tone"}
+wadhwa-portrait: {"title": "Synthetic Depth-of-Field with a Single-Camera Mobile Phone", "url": "https://arxiv.org/abs/1806.04171", "by": "Wadhwa and others", "year": 2018, "kind": "Papers: geometry"}
+garg-dp: {"title": "Learning Single Camera Depth Estimation using Dual-Pixels", "url": "https://arxiv.org/abs/1904.05822", "by": "Garg and others", "year": 2019, "kind": "Papers: geometry"}
+sgm: {"title": "Stereo Processing by Semiglobal Matching and Mutual Information", "url": "https://doi.org/10.1109/TPAMI.2007.1166", "by": "Hirschmüller", "year": 2008, "kind": "Papers: geometry"}
+depth-anything: {"title": "Depth Anything V2", "url": "https://arxiv.org/abs/2406.09414", "by": "Yang and others", "year": 2024, "kind": "Papers: geometry"}
+depth-pro: {"title": "Depth Pro: Sharp Monocular Metric Depth in Less Than a Second", "url": "https://arxiv.org/abs/2410.02073", "by": "Bochkovskii and others, Apple", "year": 2024, "kind": "Papers: geometry"}
+brown-lowe: {"title": "Automatic Panoramic Image Stitching using Invariant Features", "url": "https://doi.org/10.1007/s11263-006-0002-3", "by": "Brown, Lowe", "year": 2007, "kind": "Papers: geometry"}
+sift: {"title": "Distinctive Image Features from Scale-Invariant Keypoints", "url": "https://doi.org/10.1023/B:VISI.0000029664.99615.94", "by": "Lowe", "year": 2004, "kind": "Papers: geometry"}
+ransac: {"title": "Random Sample Consensus", "url": "https://doi.org/10.1145/358669.358692", "by": "Fischler, Bolles", "year": 1981, "kind": "Papers: geometry"}
+lightglue: {"title": "LightGlue: Local Feature Matching at Light Speed", "url": "https://arxiv.org/abs/2306.13643", "by": "Lindenberger, Sarlin, Pollefeys", "year": 2023, "kind": "Papers: geometry"}
+tomasi: {"title": "Bilateral filtering for gray and color images", "url": "https://doi.org/10.1109/ICCV.1998.710815", "by": "Tomasi, Manduchi", "year": 1998, "kind": "Papers: repair"}
+buades: {"title": "A non-local algorithm for image denoising", "url": "https://doi.org/10.1109/CVPR.2005.38", "by": "Buades, Coll, Morel", "year": 2005, "kind": "Papers: repair"}
+ipol-nlm: {"title": "Non-Local Means Denoising, with code and demo", "url": "https://www.ipol.im/pub/art/2011/bcm_nlm/", "by": "IPOL", "year": 2011, "kind": "Papers: repair"}
+bm3d: {"title": "Image denoising by sparse 3-D transform-domain collaborative filtering", "url": "https://doi.org/10.1109/TIP.2007.901238", "by": "Dabov and others", "year": 2007, "kind": "Papers: repair"}
+richardson: {"title": "Bayesian-based iterative method of image restoration", "url": "https://doi.org/10.1364/JOSA.62.000055", "by": "Richardson", "year": 1972, "kind": "Papers: repair"}
+fergus: {"title": "Removing camera shake from a single photograph", "url": "https://doi.org/10.1145/1141911.1141956", "by": "Fergus and others", "year": 2006, "kind": "Papers: repair"}
+telea: {"title": "An image inpainting technique based on the fast marching method", "url": "https://doi.org/10.1080/10867651.2004.10487596", "by": "Telea", "year": 2004, "kind": "Papers: repair"}
+dncnn: {"title": "Beyond a Gaussian Denoiser: Residual Learning of Deep CNN", "url": "https://arxiv.org/abs/1608.03981", "by": "Zhang and others", "year": 2016, "kind": "Papers: networks"}
+noise2noise: {"title": "Noise2Noise: Learning Image Restoration without Clean Data", "url": "https://arxiv.org/abs/1803.04189", "by": "Lehtinen and others", "year": 2018, "kind": "Papers: networks"}
+sid: {"title": "Learning to See in the Dark", "url": "https://arxiv.org/abs/1805.01934", "by": "Chen and others", "year": 2018, "kind": "Papers: networks"}
+unprocessing: {"title": "Unprocessing Images for Learned Raw Denoising", "url": "https://arxiv.org/abs/1811.11127", "by": "Brooks and others", "year": 2019, "kind": "Papers: networks"}
+restormer: {"title": "Restormer: Efficient Transformer for High-Resolution Image Restoration", "url": "https://arxiv.org/abs/2111.09881", "by": "Zamir and others", "year": 2021, "kind": "Papers: networks"}
+nafnet: {"title": "Simple Baselines for Image Restoration (NAFNet)", "url": "https://arxiv.org/abs/2204.04676", "by": "Chen and others", "year": 2022, "kind": "Papers: networks"}
+pynet: {"title": "PyNet-V2 Mobile: Efficient On-Device Photo Processing With Neural Networks", "url": "https://arxiv.org/abs/2211.06263", "by": "Ignatov and others", "year": 2022, "kind": "Papers: networks"}
+mai21: {"title": "Learned Smartphone ISP on Mobile NPUs, Mobile AI 2021 Challenge", "url": "https://arxiv.org/abs/2105.07809", "by": "Ignatov and others", "year": 2021, "kind": "Papers: networks"}
+ntire-dn: {"title": "The Third Challenge on Image Denoising at NTIRE 2026", "url": "https://arxiv.org/abs/2606.16031", "by": "NTIRE workshop, CVPR", "year": 2026, "kind": "Papers: networks"}
+ntire-mobile: {"title": "The First Challenge on Mobile Real-World Image Super-Resolution at NTIRE 2026", "url": "https://arxiv.org/abs/2604.17306", "by": "NTIRE workshop, CVPR", "year": 2026, "kind": "Papers: networks"}
+ntire-esr: {"title": "NTIRE 2026 Challenge on Efficient Super-Resolution", "url": "https://arxiv.org/abs/2604.03198", "by": "NTIRE workshop, CVPR", "year": 2026, "kind": "Papers: networks"}
+blau: {"title": "The Perception-Distortion Tradeoff", "url": "https://arxiv.org/abs/1711.06077", "by": "Blau, Michaeli", "year": 2018, "kind": "Papers: quality"}
+ssim: {"title": "Image quality assessment: from error visibility to structural similarity", "url": "https://doi.org/10.1109/TIP.2003.819861", "by": "Wang and others", "year": 2004, "kind": "Papers: quality"}
+lpips: {"title": "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric", "url": "https://arxiv.org/abs/1801.03924", "by": "Zhang and others", "year": 2018, "kind": "Papers: quality"}
+emva: {"title": "EMVA 1288: standard for characterization of image sensors and cameras", "url": "https://www.emva.org/standards-technology/emva-1288/", "by": "EMVA", "year": 2021, "kind": "Standards"}
+srgb-w3c: {"title": "A Standard Default Color Space for the Internet: sRGB", "url": "https://www.w3.org/Graphics/Color/sRGB.html", "by": "W3C", "year": 1996, "kind": "Standards"}
+bt2020: {"title": "Recommendation BT.2020", "url": "https://www.itu.int/rec/R-REC-BT.2020", "by": "ITU-R", "year": 2015, "kind": "Standards"}
+bt2100: {"title": "Recommendation BT.2100: HDR television, PQ and HLG", "url": "https://www.itu.int/rec/R-REC-BT.2100", "by": "ITU-R", "kind": "Standards"}
+p910: {"title": "Recommendation P.910: subjective quality assessment", "url": "https://www.itu.int/rec/T-REC-P.910", "by": "ITU-T", "kind": "Standards"}
+jpeg: {"title": "Recommendation T.81: JPEG", "url": "https://www.w3.org/Graphics/JPEG/itu-t81.pdf", "by": "ITU-T", "year": 1992, "kind": "Standards"}
+avif: {"title": "AV1 Image File Format", "url": "https://aomediacodec.github.io/av1-avif/", "by": "Alliance for Open Media", "kind": "Standards"}
+iso-gain: {"title": "ISO 21496-1: Gain map metadata for image conversion", "url": "https://www.iso.org/standard/86775.html", "by": "ISO", "year": 2025, "kind": "Standards"}
+dng: {"title": "Digital Negative (DNG)", "url": "https://helpx.adobe.com/camera-raw/digital-negative.html", "by": "Adobe", "kind": "Standards"}
+c2pa-spec: {"title": "C2PA Technical Specification 2.3", "url": "https://spec.c2pa.org/specifications/specifications/2.3/specs/_attachments/C2PA_Specification.pdf", "by": "C2PA", "year": 2026, "kind": "Standards"}
+c2pa-guide: {"title": "Content Credentials Deployment Guidance", "url": "https://c2pa.org/wp-content/uploads/sites/33/2026/07/Content-Credentials-Deployment-Guidance.pdf", "by": "C2PA", "year": 2026, "kind": "Standards"}
+eu-code: {"title": "Code of Practice on Transparency of AI-Generated Content", "url": "https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content", "by": "European Commission", "year": 2026, "kind": "Standards"}
+nightsight-blog: {"title": "Night Sight: Seeing in the Dark on Pixel Phones", "url": "https://research.google/blog/night-sight-seeing-in-the-dark-on-pixel-phones/", "by": "Google Research", "year": 2018, "kind": "From the makers, and news"}
+astro-blog: {"title": "Astrophotography with Night Sight on Pixel Phones", "url": "https://research.google/blog/astrophotography-with-night-sight-on-pixel-phones/", "by": "Google Research", "year": 2019, "kind": "From the makers, and news"}
+hdrplus-bracket: {"title": "HDR+ with Bracketing on Pixel Phones", "url": "https://research.google/blog/hdr-with-bracketing-on-pixel-phones/", "by": "Google Research", "year": 2021, "kind": "From the makers, and news"}
+sr-blog: {"title": "See Better and Further with Super Res Zoom on the Pixel 3", "url": "https://research.google/blog/see-better-and-further-with-super-res-zoom-on-the-pixel-3/", "by": "Google Research", "year": 2018, "kind": "From the makers, and news"}
+indigo: {"title": "Project Indigo: a computational photography camera app", "url": "https://research.adobe.com/articles/indigo/indigo.html", "by": "Levoy, Kainz, Adobe", "year": 2025, "kind": "From the makers, and news"}
+pixel-frames: {"title": "Adobe's Project Indigo and the number of frames in Pixel Camera", "url": "https://9to5google.com/2025/06/18/adobe-project-indigo-pixel-camera-app/", "by": "9to5Google", "year": 2025, "kind": "From the makers, and news"}
+pixel10-camera: {"title": "10 things to know about the camera on Pixel 10", "url": "https://blog.google/products/pixel/pixel-10-camera-features", "by": "Google", "year": 2025, "kind": "From the makers, and news"}
+tensor-g5: {"title": "5 reasons why Google Tensor G5 is a game-changer for Pixel", "url": "https://blog.google/products/pixel/tensor-g5-pixel-10/", "by": "Google", "year": 2025, "kind": "From the makers, and news"}
+pixel-c2pa: {"title": "How Pixel and Android are bringing a new level of trust to your images with C2PA", "url": "https://security.googleblog.com/2025/09/pixel-android-trusted-images-c2pa-content-credentials.html", "by": "Google Security", "year": 2025, "kind": "From the makers, and news"}
+pixel11: {"title": "Pixel 11 launch: Tensor G6 and its image signal processor", "url": "https://androidauthority.com/google-pixel-11-launch-all-announcements-3696743", "by": "Android Authority", "year": 2026, "kind": "From the makers, and news"}
+iphone18-petapixel: {"title": "iPhone 18 Pro Has Apple's Fastest Lens Yet Thanks to Variable Aperture", "url": "https://petapixel.com/2026/09/09/iphone-18-pro-has-apples-fastest-lens-yet-thanks-to-variable-aperture/", "by": "PetaPixel", "year": 2026, "kind": "From the makers, and news"}
+lofic-petapixel: {"title": "Sony's First LOFIC Image Sensor Promises Nearly 17 Stops of Dynamic Range", "url": "https://petapixel.com/2026/06/22/sonys-first-lofic-image-sensor-promises-nearly-17-stops-of-dynamic-range/", "by": "PetaPixel", "year": 2026, "kind": "From the makers, and news"}
+lofic-gsm: {"title": "Sony LYTIA L910 and earlier LOFIC sensors", "url": "https://www.gsmarena.com/newsdetail.php3?idNews=73318", "by": "GSMArena", "year": 2026, "kind": "From the makers, and news"}
+samsung-moon: {"title": "How Samsung Galaxy cameras combine super resolution with AI to produce images of the Moon", "url": "https://www.samsungmobilepress.com/feature-stories/how-samsung-galaxy-cameras-combine-super-resolution-technologies-with-ai-technology-to-produce-high-quality-images-of-the-moon/", "by": "Samsung", "year": 2023, "kind": "From the makers, and news"}
+ultrahdr: {"title": "Ultra HDR Image Format v1.1", "url": "https://developer.android.com/media/platform/hdr-image-format", "by": "Android", "kind": "From the makers, and news"}
+chrome-jxl: {"title": "Shipping JPEG XL in Chrome", "url": "https://developer.chrome.com/blog/jpeg-xl-in-chrome", "by": "Chrome", "year": 2026, "kind": "From the makers, and news"}
+colorchecker: {"title": "The ColorChecker chart, reference values", "url": "https://babelcolor.com/colorchecker-2.htm", "by": "BabelColor", "kind": "Tools and data"}
+blender: {"title": "Blender, with the Cycles renderer", "url": "https://www.blender.org/", "by": "Blender Foundation", "kind": "Tools and data", "note": "The still life and its head, Suzanne, come from here."}
+numpy: {"title": "NumPy", "url": "https://github.com/numpy/numpy", "kind": "Tools and data"}
+scipy: {"title": "SciPy, ndimage and fft", "url": "https://github.com/scipy/scipy", "kind": "Tools and data"}
+skimage: {"title": "scikit-image", "url": "https://github.com/scikit-image/scikit-image", "kind": "Tools and data", "note": "Denoising, SSIM, and three training pictures."}
+opencv: {"title": "OpenCV", "url": "https://github.com/opencv/opencv", "kind": "Tools and data", "note": "SIFT, RANSAC and inpainting."}
+pillow: {"title": "Pillow", "url": "https://github.com/python-pillow/Pillow", "kind": "Tools and data", "note": "JPEG, WebP and AVIF."}
+pytorch: {"title": "PyTorch", "url": "https://github.com/pytorch/pytorch", "kind": "Tools and data"}
+digits: {"title": "Optical recognition of handwritten digits, as shipped with scikit-learn", "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html", "kind": "Tools and data"}

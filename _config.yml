@@ -1,0 +1,25 @@
+title: "Computational Photography"
+description: "How a phone turns a handful of photons into a photograph: sensors and noise, demosaicing, colour and tone, burst merging, HDR, night mode, zoom, portrait blur, learned pipelines, and how to tell what is real. Every algorithm was run on one still life whose true light is known. With live labs, a film and a periodic table."
+baseurl: "/computational-photography"
+url: "https://divine-benevolence.github.io"
+repo: "https://github.com/divine-benevolence/computational-photography"
+edition: "December 2026"
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins:
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+include:
+  - README.md
+exclude:
+  - tools/
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - CLAUDE.md

@@ -1,0 +1,1 @@
+{"params": 5836, "fp32": 22.55, "int8": 22.52, "int8_tensor": 22.51, "int4w": 19.31, "macs_per_px": 1440}

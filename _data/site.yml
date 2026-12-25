@@ -1,0 +1,14 @@
+short: Photography
+brand: Computational Photography
+key: cp
+default_theme: day
+themes: [[day, Grey card], [sepia, Sepia], [night, Night], [signature, Darkroom], [blueprint, Blueprint], [phosphor, Phosphor], [amber, Amber], [neon, Neon]]
+fonts: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Gelasio:ital,wght@0,400;0,600;1,400&family=Azeret+Mono:wght@400;500;600&display=swap"
+prose_a: Gelasio
+prose_b: Hanken
+prev: Previous frame
+next: Next frame
+ten_title: Told to a ten-year-old
+search_hint: "Search: Bayer, ISO, HDR, burst, PSNR, NPU…"
+glossary_url: /glossary
+colophon: "Set in Hanken Grotesk and Gelasio. The still life was built and rendered in Blender 5.3 as linear light, so every result can be compared with the truth. All pictures were computed by the code of this guide with NumPy, SciPy, scikit-image and PyTorch."

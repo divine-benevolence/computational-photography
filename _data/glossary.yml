@@ -1,0 +1,55 @@
+- {"t": "Photon", "d": "The smallest portion of light. A pixel counts them.", "u": "/01_light", "a": ["photons"]}
+- {"t": "Shot noise", "d": "The irregularity of light itself. With n photons expected, about √n of spread.", "u": "/01_light"}
+- {"t": "Signal-to-noise ratio", "d": "How many times larger the wanted value is than its random error.", "u": "/01_light", "a": ["signal to noise"]}
+- {"t": "Stop", "d": "A factor of two in light.", "u": "/01_light", "a": ["stops"]}
+- {"t": "f-number", "d": "Focal length divided by the diameter of the opening. A small number means much light.", "u": "/01_light"}
+- {"t": "Full well", "d": "The largest number of electrons a pixel can hold.", "u": "/02_sensor"}
+- {"t": "Read noise", "d": "The error added when a pixel is read out, in electrons.", "u": "/02_sensor"}
+- {"t": "Dynamic range", "d": "The ratio of the largest to the smallest usable signal, in stops or decibels.", "u": "/02_sensor"}
+- {"t": "ISO", "d": "The amplification before the number is formed. It does not collect more light.", "u": "/02_sensor"}
+- {"t": "Black level", "d": "The number a sensor delivers for zero light.", "u": "/02_sensor"}
+- {"t": "Clipping", "d": "Values beyond the largest one are cut off, and their differences are lost.", "u": "/02_sensor", "a": ["clipped", "clips"]}
+- {"t": "LOFIC", "d": "A second capacitor in each pixel that catches the electrons that overflow.", "u": "/02_sensor"}
+- {"t": "Bayer pattern", "d": "The usual mosaic of colour filters: two green, one red and one blue in each 2 × 2 block.", "u": "/03_demosaic"}
+- {"t": "Demosaicing", "d": "Estimating the two missing colours at each pixel.", "u": "/03_demosaic", "a": ["demosaic"]}
+- {"t": "Moiré", "d": "A false, coarse pattern that appears when a fine one meets a grid.", "u": "/03_demosaic"}
+- {"t": "Raw", "d": "The numbers of the sensor before they have been made into a picture.", "u": "/04_pipeline", "a": ["raw data", "raw file"]}
+- {"t": "Linear light", "d": "Numbers proportional to the amount of light. Only here may you add and average.", "u": "/04_pipeline"}
+- {"t": "ISP", "d": "Image signal processor: fixed hardware that develops pictures row by row.", "u": "/04_pipeline", "a": ["image signal processor"]}
+- {"t": "White balance", "d": "Factors for red and blue that take out the colour of the light.", "u": "/05_color"}
+- {"t": "Colour matrix", "d": "A 3 × 3 matrix from the colours of a sensor to those of a standard.", "u": "/05_color"}
+- {"t": "Colour space", "d": "The agreement on which colour a triple of numbers means.", "u": "/05_color"}
+- {"t": "Metamerism", "d": "Two different spectra that look alike to an eye or a sensor.", "u": "/05_color"}
+- {"t": "Tone mapping", "d": "Fitting a large range of brightness into a small one.", "u": "/06_tone"}
+- {"t": "Gamma", "d": "A curve for storing light in few bits, evenly for the eye.", "u": "/06_tone"}
+- {"t": "Halo", "d": "A bright or dark seam along an edge, from sharpening or tone mapping.", "u": "/06_tone", "a": ["halos"]}
+- {"t": "Guided filter", "d": "A smoothing filter that stops at the edges of a guide picture.", "u": "/06_tone"}
+- {"t": "Burst", "d": "Several frames in quick succession, merged into one picture.", "u": "/07_burst", "a": ["bursts"]}
+- {"t": "Reference frame", "d": "The frame to which all others are aligned.", "u": "/07_burst"}
+- {"t": "Phase correlation", "d": "Finding a shift from the phases of two Fourier transforms.", "u": "/07_burst"}
+- {"t": "Ghost", "d": "A transparent trace of something that moved between the frames.", "u": "/07_burst", "a": ["ghosts"]}
+- {"t": "Exposure bracket", "d": "Several frames of a scene with different exposure.", "u": "/08_hdr"}
+- {"t": "Exposure fusion", "d": "Combining the best parts of finished pictures without computing the light.", "u": "/08_hdr"}
+- {"t": "Motion metering", "d": "Measuring movement before the shot, to choose the time per frame.", "u": "/09_night"}
+- {"t": "Aliasing", "d": "Too fine a pattern appears as a false coarse one.", "u": "/10_superres"}
+- {"t": "Super-resolution", "d": "A picture with more detail than one frame holds: measured from several, or guessed from one.", "u": "/10_superres"}
+- {"t": "Disparity", "d": "How far a point moves between two views. Large means near.", "u": "/11_depth"}
+- {"t": "Baseline", "d": "The distance between two viewpoints.", "u": "/11_depth"}
+- {"t": "Dual pixel", "d": "A pixel in two halves that look through the two sides of the lens.", "u": "/11_depth", "a": ["dual pixels"]}
+- {"t": "Bokeh", "d": "The character of the blur outside the plane of focus.", "u": "/11_depth"}
+- {"t": "Homography", "d": "A 3 × 3 matrix that carries one view of a plane into another.", "u": "/12_panorama"}
+- {"t": "RANSAC", "d": "Fitting a model to small random samples and keeping the one that most data agree with.", "u": "/12_panorama"}
+- {"t": "Parallax", "d": "Near and far things shift differently when the camera moves.", "u": "/12_panorama"}
+- {"t": "Bilateral filter", "d": "An average over near pixels of similar colour.", "u": "/13_denoise", "a": ["bilateral"]}
+- {"t": "Non-local means", "d": "An average over pixels whose surroundings look alike, wherever they are.", "u": "/13_denoise"}
+- {"t": "Deconvolution", "d": "Reversing a blur whose shape is known.", "u": "/14_deblur"}
+- {"t": "Kernel", "d": "The shape into which a blur turns a single point.", "u": "/14_deblur"}
+- {"t": "Wiener filter", "d": "A division in the frequency domain that holds back where there is more noise than signal.", "u": "/14_deblur"}
+- {"t": "NPU", "d": "Neural processing unit: hardware for matrix multiplications with small numbers.", "u": "/15_learned"}
+- {"t": "Hallucination", "d": "Detail in the result that was not in the measurement.", "u": "/16_generative"}
+- {"t": "Inpainting", "d": "Filling a hole in a picture.", "u": "/16_generative"}
+- {"t": "PSNR", "d": "Peak signal-to-noise ratio: the mean squared error, in decibels. More is better.", "u": "/17_quality"}
+- {"t": "SSIM", "d": "Structural similarity: compares brightness, contrast and pattern in small windows. 1 is identical.", "u": "/17_quality"}
+- {"t": "LPIPS", "d": "The distance between two pictures as a neural net sees them. Less is better.", "u": "/17_quality"}
+- {"t": "Gain map", "d": "A small picture that says how much brighter each spot may be on an HDR screen.", "u": "/18_files"}
+- {"t": "Content Credentials", "d": "Signed information about the origin and the edits of a picture, by the C2PA standard.", "u": "/18_files", "a": ["C2PA"]}

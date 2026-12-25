@@ -1,0 +1,103 @@
+prelude: |
+  import numpy as np, cam
+  from scipy import ndimage as nd
+cats:
+  - { id: ph, name: "Physics: decides what arrives" }
+  - { id: li, name: "Fixed arithmetic" }
+  - { id: ad, name: "Looks at the content" }
+  - { id: le, name: "Learned" }
+  - { id: me, name: "Measures" }
+  - { id: fo, name: "Format or standard" }
+groups:
+  - { name: Light }
+  - { name: Sensor }
+  - { name: Colour }
+  - { name: Tone }
+  - { name: Burst }
+  - { name: Range }
+  - { name: Night, d: "Night and motion" }
+  - { name: Zoom }
+  - { name: Depth }
+  - { name: Stitch }
+  - { name: Denoise }
+  - { name: Deblur }
+  - { name: Networks }
+  - { name: Judge }
+  - { name: Files }
+els:
+  - {"s": "Ph", "name": "Photon", "g": 0, "c": "ph", "u": "/01_light", "d": "The unit in which light arrives.", "x": "print('one green photon: %.1e joules' % (6.626e-34 * 2.998e8 / 550e-9))"}
+  - {"s": "Sn", "name": "Shot noise", "g": 0, "c": "ph", "u": "/01_light", "d": "The irregularity of light itself. No camera is without it.", "x": "c = np.random.default_rng(0).poisson(100, 100000)\nprint(c.mean().round(1), 'give or take', c.std().round(1))"}
+  - {"s": "St", "name": "Stop", "g": 0, "c": "li", "u": "/01_light", "d": "A factor of two in light.", "x": "print(np.log2(100_000 / 0.2).round(1), 'stops from sun to moon')"}
+  - {"s": "Fn", "name": "f-number", "g": 0, "c": "ph", "u": "/01_light", "d": "Focal length divided by the diameter of the opening.", "x": "print([round(2 ** (k / 2), 1) for k in range(1, 7)])"}
+  - {"s": "Sh", "name": "Shutter time", "g": 0, "c": "ph", "u": "/01_light", "d": "Twice as long is twice the light, and twice the blur."}
+  - {"s": "Fw", "name": "Full well", "g": 1, "c": "ph", "u": "/02_sensor", "d": "How many electrons a pixel holds before it overflows.", "x": "print(cam.FULL_WELL, 'electrons in our sensor')"}
+  - {"s": "Rn", "name": "Read noise", "g": 1, "c": "ph", "u": "/02_sensor", "d": "What the electronics add at each reading.", "x": "print('equal to the noise of light at %.1f electrons' % cam.READ ** 2)"}
+  - {"s": "Dr", "name": "Dynamic range", "g": 1, "c": "me", "u": "/02_sensor", "d": "Full well divided by read noise.", "x": "print('%.1f stops' % np.log2(cam.FULL_WELL / cam.READ))"}
+  - {"s": "Is", "name": "ISO", "g": 1, "c": "li", "u": "/02_sensor", "d": "Amplification before the converter. It collects nothing."}
+  - {"s": "Lo", "name": "LOFIC", "g": 1, "c": "ph", "u": "/02_sensor", "d": "A capacitor that catches overflowing electrons. About 17 stops in one exposure.", "y": "2024"}
+  - {"s": "Bn", "name": "Binning", "g": 1, "c": "li", "u": "/02_sensor", "d": "Adding the pixels of a group, as if they were one large one.", "x": "a = np.random.default_rng(0).poisson(10, (4000, 4))\nprint('one %.1f, four together %.1f' % (10 / a[:, 0].std(), 40 / a.sum(1).std()))"}
+  - {"s": "Ba", "name": "Bayer mosaic", "g": 2, "c": "ph", "u": "/03_demosaic", "d": "Two green, one red, one blue. Two thirds of the colours are missing.", "y": "1976", "x": "print(np.array(list('RGB'))[cam.bayer(2, 4)])"}
+  - {"s": "Dm", "name": "Demosaic", "g": 2, "c": "ad", "u": "/03_demosaic", "d": "Fills in the missing colours with the help of the one that was measured."}
+  - {"s": "Wb", "name": "White balance", "g": 2, "c": "li", "u": "/05_color", "d": "Two factors that take out the colour of the lamp.", "x": "print((1 / cam.CAST).round(2))"}
+  - {"s": "Gw", "name": "Grey world", "g": 2, "c": "ad", "u": "/05_color", "d": "Assumes that a scene is grey on average.", "y": "1980"}
+  - {"s": "Cm", "name": "Colour matrix", "g": 2, "c": "li", "u": "/05_color", "d": "From the colours of the sensor to those of the screen.", "x": "print(cam.CCM.sum(1).round(2), 'grey stays grey')"}
+  - {"s": "Cs", "name": "Colour space", "g": 2, "c": "fo", "u": "/05_color", "d": "Says which red is meant: sRGB, Display P3, Rec. 2020."}
+  - {"s": "Gm", "name": "Gamma", "g": 3, "c": "li", "u": "/06_tone", "d": "Spreads the dark values, so that 8 bits suffice.", "y": "1996", "x": "print('18%% grey is stored as %d' % round(float(cam.srgb(0.18)) * 255))"}
+  - {"s": "Tc", "name": "Tone curve", "g": 3, "c": "li", "u": "/06_tone", "d": "Rolls the highlights off instead of cutting them.", "y": "2002", "x": "print(cam.tone(np.array([.18, 1, 14]), 2, 14).round(2))"}
+  - {"s": "Lt", "name": "Local tone mapping", "g": 3, "c": "ad", "u": "/06_tone", "d": "Compresses large differences and keeps small ones."}
+  - {"s": "Gf", "name": "Guided filter", "g": 3, "c": "ad", "u": "/06_tone", "d": "Smooths up to the edge and no further, with box averages only.", "y": "2013"}
+  - {"s": "Hn", "name": "HDRnet", "g": 3, "c": "le", "u": "/06_tone", "d": "A small net predicts simple corrections for the large picture.", "y": "2017"}
+  - {"s": "Us", "name": "Unsharp mask", "g": 3, "c": "li", "u": "/14_deblur", "d": "Picture plus its difference from a blurred copy. Too much gives halos."}
+  - {"s": "Al", "name": "Align", "g": 4, "c": "ad", "u": "/07_burst", "d": "Finds by how much a tile has moved, from coarse to fine."}
+  - {"s": "Pc", "name": "Phase correlation", "g": 4, "c": "li", "u": "/07_burst", "d": "The shift of a whole frame, from two Fourier transforms.", "x": "a = np.random.default_rng(0).random(64); b = np.roll(a, 5)\nF = np.fft.fft(b) * np.conj(np.fft.fft(a))\nprint('shift', np.fft.ifft(F / abs(F)).real.argmax())"}
+  - {"s": "Av", "name": "Average", "g": 4, "c": "li", "u": "/07_burst", "d": "n frames, noise divided by √n.", "x": "x = np.random.default_rng(0).normal(0, 1, (16, 100000))\nprint(x[0].std().round(2), '->', x.mean(0).std().round(2))"}
+  - {"s": "Rm", "name": "Robust merge", "g": 4, "c": "ad", "u": "/07_burst", "d": "What differs from the reference counts less. No ghosts."}
+  - {"s": "Hp", "name": "HDR+", "g": 4, "c": "ad", "u": "/07_burst", "d": "Up to eight short raw frames, merged tile by tile.", "y": "2016"}
+  - {"s": "Eb", "name": "Exposure bracket", "g": 5, "c": "ph", "u": "/08_hdr", "d": "Frames with different exposure measure different sections.", "y": "1997"}
+  - {"s": "Rd", "name": "Radiance map", "g": 5, "c": "li", "u": "/08_hdr", "d": "Each frame divided by its time, averaged with weights."}
+  - {"s": "Ef", "name": "Exposure fusion", "g": 5, "c": "ad", "u": "/08_hdr", "d": "Combines the best parts of finished pictures in a pyramid.", "y": "2007"}
+  - {"s": "Pq", "name": "PQ and HLG", "g": 5, "c": "fo", "u": "/18_files", "d": "Curves for 10-bit HDR up to 10,000 candela.", "y": "2016", "x": "m1, m2, c1, c2, c3 = 2610 / 16384, 2523 / 32, 3424 / 4096, 2413 / 128, 2392 / 128\ny = 100 / 10000; v = ((c1 + c2 * y ** m1) / (1 + c3 * y ** m1)) ** m2\nprint('100 candela is code %d of 1023' % round(v * 1023))"}
+  - {"s": "Mm", "name": "Motion metering", "g": 6, "c": "me", "u": "/09_night", "d": "Measures movement and chooses the time per frame.", "y": "2019"}
+  - {"s": "Zs", "name": "Zero shutter lag", "g": 6, "c": "ph", "u": "/09_night", "d": "The frames were taken before you pressed."}
+  - {"s": "Oi", "name": "Stabilization", "g": 6, "c": "ph", "u": "/09_night", "d": "The lens or sensor moves against the hand."}
+  - {"s": "Cn", "name": "Colour noise filter", "g": 6, "c": "ad", "u": "/09_night", "d": "Smooths colours strongly and brightness hardly."}
+  - {"s": "Ny", "name": "Nyquist limit", "g": 7, "c": "ph", "u": "/10_superres", "d": "The finest pattern has two pixels per period.", "x": "x = np.arange(24) + .5\nprint(np.allclose(np.cos(2 * np.pi * 15 * x / 24), -np.cos(2 * np.pi * 9 * x / 24)), '15 lines look like 9')"}
+  - {"s": "Mf", "name": "Multi-frame zoom", "g": 7, "c": "ad", "u": "/10_superres", "d": "Shifted frames fill a finer grid. The detail is measured.", "y": "2019"}
+  - {"s": "Ss", "name": "Single-image zoom", "g": 7, "c": "le", "u": "/10_superres", "d": "Detail from training. Plausible, not measured."}
+  - {"s": "Df", "name": "Diffusion zoom", "g": 7, "c": "le", "u": "/16_generative", "d": "A generative model at the far end of the zoom.", "y": "2025"}
+  - {"s": "Sm", "name": "Stereo matching", "g": 8, "c": "ad", "u": "/11_depth", "d": "Looks for each patch in the other view.", "x": "print('disparity 26 px: %.2f m' % (800 * .065 / 26))"}
+  - {"s": "Dp", "name": "Dual pixel", "g": 8, "c": "ph", "u": "/11_depth", "d": "Two halves of a pixel, one millimetre of baseline."}
+  - {"s": "Tf", "name": "Time of flight", "g": 8, "c": "ph", "u": "/11_depth", "d": "A laser measures the way there and back.", "x": "print('1 m and back: %.1f ns' % (2 / 2.998e8 * 1e9))"}
+  - {"s": "Md", "name": "Monocular depth", "g": 8, "c": "le", "u": "/11_depth", "d": "A net guesses depth from a single picture.", "y": "2024"}
+  - {"s": "Pb", "name": "Portrait blur", "g": 8, "c": "li", "u": "/11_depth", "d": "A disc for each pixel, its size from the depth, in linear light."}
+  - {"s": "Sf", "name": "SIFT", "g": 9, "c": "ad", "u": "/12_panorama", "d": "128 numbers that describe a corner.", "y": "2004"}
+  - {"s": "Ho", "name": "Homography", "g": 9, "c": "li", "u": "/12_panorama", "d": "A 3 × 3 matrix between two views of a plane.", "x": "H = np.array([[1, .1, 5], [0, 1.1, 3], [.001, 0, 1]]); p = H @ [100, 50, 1]\nprint((p[:2] / p[2]).round(1))"}
+  - {"s": "Ra", "name": "RANSAC", "g": 9, "c": "ad", "u": "/12_panorama", "d": "Small samples propose, all the others vote.", "y": "1981", "x": "print('attempts for 4 good of 60%%: %d' % np.ceil(np.log(.01) / np.log(1 - .6 ** 4)))"}
+  - {"s": "Sb", "name": "Seam and blend", "g": 9, "c": "ad", "u": "/12_panorama", "d": "Equalizes exposure and hides the border."}
+  - {"s": "Ga", "name": "Gaussian filter", "g": 10, "c": "li", "u": "/13_denoise", "d": "Averages neighbours, edges included.", "x": "x = np.repeat([0., 1.], 8); print(nd.gaussian_filter(x, 1.5)[5:11].round(2))"}
+  - {"s": "Bi", "name": "Bilateral filter", "g": 10, "c": "ad", "u": "/13_denoise", "d": "Near and of similar colour.", "y": "1998"}
+  - {"s": "Nl", "name": "Non-local means", "g": 10, "c": "ad", "u": "/13_denoise", "d": "Wherever the surroundings look alike.", "y": "2005"}
+  - {"s": "Wv", "name": "Wavelets", "g": 10, "c": "li", "u": "/13_denoise", "d": "Large coefficients stay, small ones go."}
+  - {"s": "Bm", "name": "BM3D", "g": 10, "c": "ad", "u": "/13_denoise", "d": "Stacks similar patches and thresholds the stack.", "y": "2007"}
+  - {"s": "Dn", "name": "DnCNN", "g": 10, "c": "le", "u": "/13_denoise", "d": "A net that predicts the noise.", "y": "2016"}
+  - {"s": "Nn", "name": "Noise2Noise", "g": 10, "c": "le", "u": "/13_denoise", "d": "Learns from noisy pairs, without a clean picture.", "y": "2018"}
+  - {"s": "Kr", "name": "Blur kernel", "g": 11, "c": "ph", "u": "/14_deblur", "d": "The path the camera took."}
+  - {"s": "Wi", "name": "Wiener filter", "g": 11, "c": "li", "u": "/14_deblur", "d": "Divides, but holds back where noise prevails.", "y": "1949", "x": "F = np.array([1, .5, .1, .001]); print((F / (F ** 2 + .01)).round(1), 'not', (1 / F).round(1))"}
+  - {"s": "Rl", "name": "Richardson–Lucy", "g": 11, "c": "li", "u": "/14_deblur", "d": "Compares and corrects by multiplying, again and again.", "y": "1972"}
+  - {"s": "Bd", "name": "Blind deblurring", "g": 11, "c": "le", "u": "/14_deblur", "d": "Finds picture and path together, with knowledge of natural pictures."}
+  - {"s": "Un", "name": "U-Net and NAFNet", "g": 12, "c": "le", "u": "/15_learned", "d": "Simple convolutions for restoring pictures.", "y": "2022"}
+  - {"s": "Rs", "name": "Restormer", "g": 12, "c": "le", "u": "/15_learned", "d": "Attention across channels, for full resolution.", "y": "2021"}
+  - {"s": "Pu", "name": "Pixel unshuffle", "g": 12, "c": "li", "u": "/15_learned", "d": "Folds 2 × 2 pixels into channels.", "x": "import torch\nprint(tuple(torch.nn.functional.pixel_unshuffle(torch.zeros(1, 3, 480, 640), 2).shape))"}
+  - {"s": "I8", "name": "int8 on the NPU", "g": 12, "c": "li", "u": "/15_learned", "d": "Costs our nets less than half a decibel."}
+  - {"s": "Tn", "name": "Our small net", "g": 12, "c": "le", "u": "/15_learned", "d": "41,676 weights, trained in two minutes.", "x": "import tiny\nprint(sum(p.numel() for p in tiny.load().parameters()))"}
+  - {"s": "Ps", "name": "PSNR", "g": 13, "c": "me", "u": "/17_quality", "d": "Mean squared error in decibels.", "x": "print('%.0f dB for an error of 5%%' % (20 * np.log10(1 / .05)))"}
+  - {"s": "Si", "name": "SSIM", "g": 13, "c": "me", "u": "/17_quality", "d": "Brightness, contrast and pattern, window by window.", "y": "2004"}
+  - {"s": "Lp", "name": "LPIPS", "g": 13, "c": "me", "u": "/17_quality", "d": "The distance as a neural net sees it.", "y": "2018"}
+  - {"s": "Pr", "name": "Pair comparison", "g": 13, "c": "me", "u": "/17_quality", "d": "Which one do you prefer? In random order."}
+  - {"s": "Cc", "name": "Colour chart", "g": 13, "c": "me", "u": "/05_color", "d": "24 known fields for colour error."}
+  - {"s": "Jp", "name": "JPEG", "g": 14, "c": "fo", "u": "/18_files", "d": "8 × 8 blocks, 64 waves, coarse rounding.", "y": "1992", "x": "from scipy.fft import dctn\nprint(dctn(np.full((8, 8), 100.), norm='ortho')[0, 0].round(1))"}
+  - {"s": "Av1", "name": "AVIF", "g": 14, "c": "fo", "u": "/18_files", "d": "A frame of AV1 as a picture.", "y": "2019"}
+  - {"s": "Jx", "name": "JPEG XL", "g": 14, "c": "fo", "u": "/18_files", "d": "For photos, with HDR. In Chrome since version 155.", "y": "2022"}
+  - {"s": "Gn", "name": "Gain map", "g": 14, "c": "fo", "u": "/18_files", "d": "How much brighter on a better screen.", "y": "2025", "x": "print('gain 2.0 stops: x %.0f' % 2 ** 2.0)"}
+  - {"s": "Cr", "name": "Content Credentials", "g": 14, "c": "fo", "u": "/18_files", "d": "Signed origin and edits. Not a proof of truth.", "y": "2021"}
+  - {"s": "Dg", "name": "DNG", "g": 14, "c": "fo", "u": "/04_pipeline", "d": "Raw numbers and everything needed to develop them.", "y": "2004"}
