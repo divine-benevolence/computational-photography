@@ -98,3 +98,5 @@ HDR+ does this in the frequency domain, tile by tile: each frequency is averaged
 <div class="pitfall" markdown="1">
 **The reference decides.** All others are aligned to one frame. If it is blurred, the result is blurred. So the sharpest of the first few is chosen, measured for instance by the strength of its gradients.
 </div>
+
+<details class="walk" id="walk-burst" data-walk="media/burst"><summary>Burst merging: many short frames, one clean picture</summary></details>

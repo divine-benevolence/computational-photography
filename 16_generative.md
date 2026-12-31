@@ -65,6 +65,8 @@ one of the two:    error 1.0   looks real
 
 Blau and Michaeli proved in 2018 that this holds in general. Fidelity and naturalness form a frontier, and no method can have both beyond it. That is why in competitions there are separate prizes for them. And it is why “looks better” is not an argument that a zoom shows more.
 
+<details class="walk" id="walk-diffusion" data-walk="media/diffusion"><summary>One step of diffusion with guidance</summary></details>
+
 ## What phones do
 
 - **Zoom with a diffusion model.** Pixel 10 Pro, from 2025: single-step diffusion, on the device, up to 100×. Faces are treated separately, because invented faces are other people.

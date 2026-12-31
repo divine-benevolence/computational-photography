@@ -68,6 +68,8 @@ Better methods first decide whether an edge runs horizontally or vertically and 
 **The order matters.** All of this presumes that the colours rise and fall together. In raw data, a grey surface has three different values: about 0.52, 1 and 0.60 in our sensor. If you apply the correction without white balance, you get worse results than without any correction. This guide fell into that trap at first, too.
 </div>
 
+<details class="walk" id="walk-demosaic" data-walk="media/demosaic"><summary>Demosaicing: two thirds of every photo are guessed</summary></details>
+
 ## Moiré
 
 If a pattern repeats about as fast as the mosaic, a red pixel may always meet a light thread and a blue one always a dark one. The computation then concludes that there is something reddish here. Large cameras used to have a thin filter in front of the sensor that blurs slightly on purpose. Phones rely on their lenses being just unsharp enough, and on a hand that is never still.

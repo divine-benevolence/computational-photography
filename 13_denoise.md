@@ -56,6 +56,8 @@ In matrix form the kinship is plain: each method is a table of weights, and the 
 
 <div class="lab" data-lab="dnlab"></div>
 
+<details class="walk" id="walk-denoise" data-walk="media/denoise"><summary>Denoising: whom do you ask for advice?</summary></details>
+
 ## Another way: in a different basis
 
 A photo consists mostly of slow transitions. In a wavelet or cosine basis a few coefficients are large and the rest nearly zero. Noise, on the other hand, spreads evenly over all of them. So you set everything below a threshold to zero and transform back.

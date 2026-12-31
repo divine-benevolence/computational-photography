@@ -63,6 +63,8 @@ Without noise, division is perfect. The slightest noise ruins it. This is the pa
 
 **Richardson–Lucy** goes another way. It begins with a grey picture, computes what the blurred version of it would look like, compares, and corrects by multiplying. Values never become negative, and one stops before the noise is reproduced. Astronomers used it to save the pictures of the Hubble telescope before its mirror was corrected.
 
+<details class="walk" id="walk-deblur" data-walk="media/deblur"><summary>Deblurring: divide the blur out, carefully</summary></details>
+
 ## When the path is unknown
 
 Then picture and kernel must be found together. There are countless solutions, the simplest being “the picture was like that and nothing moved”. Fergus and others showed in 2006 how to get out of it: natural pictures have few strong and many weak edges, and among all the solutions one looks for the one with this property. Today nets do it directly, such as **NAFNet**. They are good at ordinary shakes and guess at the rest.

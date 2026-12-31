@@ -61,6 +61,8 @@ one pixel to the side  PSNR 28.9   SSIM 0.950
 **Measure where the user is.** On a phone, a photo of 4,000 pixels in width is shown with about 1,200. Noise and sharpness at 100% are then invisible, and brightness and colour decide. State at which size and distance people compared.
 </div>
 
+<details class="walk" id="walk-psnr" data-walk="media/psnr"><summary>PSNR and SSIM: how good is the copy?</summary></details>
+
 ## Ask people, properly
 
 1. **Pairs, not marks.** “Which one do you prefer?” gives more stable answers than “How good, from 1 to 5?”.

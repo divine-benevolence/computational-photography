@@ -50,6 +50,8 @@ colour matrix        [0.316 0.287 0.27 ]
 tone and gamma       [0.592 0.545 0.493]
 ```
 
+<details class="walk" id="walk-isp" data-walk="media/isp"><summary>From raw to screen: five small steps for one patch</summary></details>
+
 ## Two worlds
 
 **In linear light, numbers are quantities.** Two lamps together give the sum. Averaging, scaling, blurring, removing a blur, merging exposures: all of that is only right here. The noise can also be calculated here, as `√(signal + read²)`.

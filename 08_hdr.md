@@ -58,6 +58,8 @@ range of the scene: 23569 to 1
 
 <div class="lab" data-lab="ev"></div>
 
+<details class="walk" id="walk-hdr" data-walk="media/hdr"><summary>HDR: one picture out of three exposures</summary></details>
+
 ## Without the detour
 
 **Exposure fusion** (Mertens and others, 2007) takes the finished pictures and gives each pixel a mark: is it well exposed, has it contrast, has it colour? Then it averages by these marks. If you did it pixel by pixel, you would see seams. So it averages in a pyramid: coarse structures with soft transitions, fine ones with sharp ones.

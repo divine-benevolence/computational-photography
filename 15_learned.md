@@ -75,6 +75,10 @@ for bits in (8, 6, 4):
 
 Six decibels per bit is the old rule for quantizers, and it holds here too. With four bits the error of the weights shows in every pixel. For classification that would be bearable; here the output is the product. The [quantization guide](https://divine-benevolence.github.io/quantization/19_cnn_qat_practice.html) shows how training with rounding wins back most of it.
 
+<details class="walk" id="walk-minmax" data-walk="calib/minmax"><summary>Min–max, per tensor: a conv weight from float32 to int8</summary></details>
+
+<details class="walk" id="walk-intconv" data-walk="calib/intconv"><summary>PTQ end to end: one convolution executed with integers only</summary></details>
+
 ## The budget
 
 <div class="lab" data-lab="budget"></div>

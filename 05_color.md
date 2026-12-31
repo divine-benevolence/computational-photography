@@ -84,6 +84,8 @@ noise of each channel grows by [1.7 1.5 1.6]
 
 A matrix cannot be exact. Two materials may look alike to the sensor and different to the eye, or the other way round. This is called **metamerism**, and it is the reason why white LEDs with a poor spectrum give odd skin tones that no camera can put right.
 
+<details class="walk" id="walk-isp" data-walk="media/isp"><summary>From raw to screen: five small steps for one patch</summary></details>
+
 ## What a number means
 
 <figure class="plate" data-fig="gamut"><figcaption><b>Three colour spaces in the CIE diagram of 1931.</b> The corners are the red, green and blue lamps of an ideal screen of that standard.</figcaption></figure>

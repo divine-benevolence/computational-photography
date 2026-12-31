@@ -72,6 +72,8 @@ The wall is a failure, and that is not the fault of the code. A blank surface co
 
 <div class="lab" data-lab="tri"></div>
 
+<details class="walk" id="walk-stereo" data-walk="vision/stereo"><summary>Depth from two cameras: find the shift, then divide</summary></details>
+
 ## Other sources
 
 - **Dual pixels.** For autofocus each pixel is divided into two halves, which look through the left and the right half of the lens. That is stereo with one millimetre of baseline. It is just enough for portraits, and no second camera is needed.

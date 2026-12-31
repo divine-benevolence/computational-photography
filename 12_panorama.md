@@ -72,6 +72,8 @@ and refined:       error    0.1 pixels
 
 <div class="lab" data-lab="ransac"></div>
 
+<details class="walk" id="walk-homography" data-walk="media/homography"><summary>Homography: four points decide how two photos fit</summary></details>
+
 ## Hide the seam
 
 {% include cmp.html a="pano-hard" b="pano" ta="Laid over each other" tb="Equalized and blended" c="The three pictures were taken with different exposure, as an automatic camera does. On the left you can see the seams." %}
